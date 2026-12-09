@@ -1,0 +1,7 @@
+data/raw-data/
+data/processed-data/
+_site/
+.quarto/
+.DS_Store
+__pycache__/
+.ipynb_checkpoints/
