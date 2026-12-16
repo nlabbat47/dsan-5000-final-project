@@ -1,47 +1,40 @@
 project:
   type: website
-  resources:
-    - audio
   render:
     - "*.qmd"
     - "*.ipynb"
     - "!xtra"
+    - "!instructions"
 
 website:
-  title: "DSAN-5000: Project"
+  title: "Pitch Sequencing in the 2025 MLB Season"
   favicon: "assets/gu-logo.png"
   navbar:
     left:
       - href: index.qmd
         text: Home
-      - href: instructions/overview.qmd
-        text: Instructions
-
       - href: report/report.qmd
         text: Report
       - text: "Technical details"
         menu: 
-          - text: Data-collection
+          - text: Data collection
             href: technical-details/data-collection/main.ipynb 
-          - text: Data-cleaning
+          - text: Data cleaning
             href: technical-details/data-cleaning/main.ipynb 
-          - text: Exploratory Data Analysis
+          - text: Exploratory data analysis
             href: technical-details/eda/main.ipynb 
-          - text: Unsupervised Learning
+          - text: Unsupervised learning
             href: technical-details/unsupervised-learning/main.ipynb 
-          - text: Supervised Learning
+          - text: Supervised learning
             href: technical-details/supervised-learning/main.ipynb 
-          - text: Progress Log
+          - text: Progress log
             href: technical-details/progress-log.qmd
-          - text: LLM usage Log
+          - text: LLM usage log
             href: technical-details/llm-usage-log.qmd
 
 format:
   html:
     theme: cosmo
-    bibliography:   ./assets/references.bib
-    csl:  ./assets/nature.csl
+    bibliography: ./assets/references.bib
+    csl: ./assets/nature.csl
     toc: true
-
-
-

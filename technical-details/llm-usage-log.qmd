@@ -2,20 +2,14 @@
 title: "LLM usage log"
 ---
 
-This page can serve as a "catch-all" for LLM use cases that don’t involve content creation, such as reformatting your own ideas, commenting code that you wrote, or proofreading text, PDF summarization.
-
-LLM tools were used in the following way for the tasks below
+I used Claude. This page describes how.
 
 ## Brainstorming
 
-* To create the initial idea, LLM tools were used to brainstorm ideas and provide feedback and refine the project plan.
+- Talked through possible sports topics and settled on pitch sequencing, including how to set up the data as pitch pairs so it stays a regular table instead of a time series.
+- Drafted the first version of the research questions, which I revised as the project went on.
 
-## Writing: 
+## Other
 
-* Reformating text from bulleted lists into proses 
-* Proofreading
-* Text summarization for literature review 
-
-## Code: 
-
-* Code commenting and explanatory documentation 
+- Helped to work through Ubuntu setup, in which there was an issue.
+- Used Claude to make sure I was on the right track and draw up a roadmap of what I should vaguely completing.

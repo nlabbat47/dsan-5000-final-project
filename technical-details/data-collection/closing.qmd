@@ -1,19 +1,14 @@
 # Summary
 
-This section should be written for a **technical audience**, focusing on detailed analysis, factual reporting, and clear presentation of data. The following serves as a guide, but feel free to adjust as needed.
+The collection step produced a complete pitch-by-pitch record of the 2025 season
+742,080 pitches with 119 columns each per query
 
 ## Challenges
 
-- Discuss any technical challenges faced during the project, such as data limitations, computational issues, or obstacles encountered during analysis.
-- Explain unexpected results and their technical implications.
-- Identify areas for future work, including potential optimizations, further analysis, or scaling solutions.
+The date window included like 30,000 spring training pitches. I kept them in the raw data so the raw files stay untouched, and removed them during cleaning
 
-## Benchmarks
+About 12,000 pitches have no tracking data (pitch type, speed, movement, and location are all missing). Also removed during cleaning
 
-- Compare your findings to relevant research, industry benchmarks, or intuitive expectations, if applicable.
+## Future work
 
-## Conclusion and Future Steps
-
-- Summarize the key technical points and outcomes of the project.
-- Suggest potential improvements or refinements to this part of the project.
-- Based on the results, provide actionable recommendations for further research or optimization efforts.
+The 2026 season is also complete. I'd like to run the same analysis on the 2026 data to see whether the patterns in this project hold up

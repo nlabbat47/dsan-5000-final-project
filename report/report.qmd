@@ -1,74 +1,63 @@
-# Final Report
+---
+title: "Does the Previous Pitch Matter?"
+subtitle: "What 520,000 pitch pairs from the 2025 season say about sequencing"
+author: "Nick Labbat"
+---
 
-**Audio instructions:** 
+## Summary
 
-If you want, you can listen to the instructions:
+Pitchers and catchers spend a lot of time planning sequences. In fact, baseball is often compared to a game of chess, with batters and pitchers constantly trying to trick the other. And it would make sense that the success of one pitch is based on the previous one. I wanted to test that theory.
 
-<audio controls><source src="../audio/report-page.mp3" type="audio/mpeg"></audio>
+What is interesting is that the data supports it. Pitchers that repeat pitches get more swings and misses, and save more runs than pitchers that don’t. However, when a model already knows the information of the current pitch, giving it information on a previous pitch did not improve predictions
 
-<sup> **Source**: Text-to-speech conversion done with Amazon Polly on AWS </sup>
+## The Question
 
-`Note`: These audio instructions should not be included in your final submission or repository, once you are done wiht them, please delete the files and remove them from the website. 
+So many different variables go into the battle between a pitcher and a hitter, including timing or movement. A pitcher who tosses a fastball and then a changeup is counting on the hitter’s timing being off. A pitcher who throws two curveballs is banking on the hitter not being able to track the movement.
 
+I wanted to know:
 
-This report is designed for a **non-technical audience** (e.g., the general public, executives, marketing teams, or clients), focusing on **high-level insights**, **actionable results**, and **visualizations** to convey the impact without requiring technical knowledge. The goal is to highlight how a model affects business strategy or revenue without diving into complex methods.
+Do some back-to-back pitch combinations get better results than others?
+Do certain pitcher archetypes benefit from different sequencing?
+Once we account for the current pitch, does the previous pitch help to predict what will happen?
 
-## Guidelines for Creating a Good Narrative
+## Data
 
-- **Clear Purpose**: Define the core message or objective early on.
-- **Know Your Audience**: Adjust language, tone, and detail based on the audience’s understanding.
-- **Strong Opening**: Start with a hook that sets context and stakes.
-- **Logical Flow**: Structure with a clear beginning, middle, and end.
-- **Key Insights**: Highlight the most important points; avoid unnecessary details or jargon.
-- **Data Support**: Use data to enhance the narrative without overwhelming.
-- **Visuals**: Incorporate charts to simplify ideas and engage the audience.
-- **Actionable Takeaways**: Conclude with recommendations or next steps.
-- **Authenticity**: Use storytelling to make the content engaging and relatable.
-- **Revise**: Edit for clarity and impact, removing unnecessary content.
-  
-## Report Content
+The data comes from the statcast system, which tracks the speed, spin, movement, and location of each pitch. I collected over 710,000 pitches across the 2025 regular season, and paired them with the pitch thrown before it in the same at-bat (which came out to over 520,000 pitch pairs). I grouped the pitches into 3 families: fastballs, breaking balls, and offspeeds, and I judge the success mostly on whiff rates, and partially on run value. 
 
-These are just examples, you can use any structure that is suitable for your project.
+## Finding 1: Repeated Pitches Get More Whiffs
 
-### Case-1: Academic-Oriented Projects
+Breaking balls and offspeeds get swings and misses much more often than fastballs (16% to 11%). But when a breaking ball repeats, that whiff rate jumps up to over 18%. Offspeed pitches follow this trend too.
 
-- **Introduction**: Provide an accessible overview and explain the motivation and importance of the research.
-   *Example*: "This study explores how climate change affects local ecosystems, vital for wildlife conservation."
-- **Objective**: Clearly define the research goal and relate it to real-world challenges.
-   *Example*: "We aim to analyze the effects of air pollution on public health in urban areas."
-- **Key Findings**: Present insights without technical terms, focusing on the impact.
-   *Example*: "Air pollution increases the risk of respiratory diseases by 20%."
-- **Methodology Overview**: Briefly explain relevant methods.
-   *Example*: "We analyzed air quality data from 50 cities and surveyed 10,000 residents."
-- **Visualizations**: Use simple graphs and infographics to convey findings.
-   *Example*: A map showing pollution levels and a bar chart of health risks.
-- **Societal Implications**: Highlight the broader impact.
-   *Example*: "This study highlights the need for better air quality policies."
-- **Call to Action**: Offer recommendations based on findings.
-   *Example*: "We recommend city planners invest in green spaces."
-- **Conclusion**: Recap the main findings and societal impact.
-   *Example*: "Understanding pollution's health impacts will help create healthier cities."
+{{< embed ../technical-details/eda/main.ipynb#whiff-pairs >}}
 
-### Case-2: Business-Oriented Projects
+My first thought was that this could be related to pitch count – pitchers seem more likely to throw back to back offspeeds or breaking balls with 2 strikes when hitters are more likely to chase. But this trend held up in two strike counts.
 
-- **Executive Summary**: Summarize key findings and their relevance to business goals.
-   *Example*: "This report predicts customer churn and offers strategies to reduce churn by 15%."
-- **Objective**: Define the problem or question addressed.
-   *Example*: "This project aims to identify the drivers of customer churn."
-- **Key Insights**: Present the most important, actionable insights.
-   *Example*: "Customers who interact with support twice within 30 days are 25% less likely to churn."
-- **Visualizations**: Use clear graphs to convey key insights.
-   *Example*: A bar chart showing churn likelihood based on engagement.
-- **Business Implications**: Explain how findings impact business outcomes and offer specific recommendations.
-   *Example*: "Focus retention efforts on low-engagement customers."
-- **Recommendations**: Provide clear, actionable steps with projections.
-   *Example*: "Implement an automated retention campaign, reducing churn by 10%."
-- **Conclusion**: Summarize findings and suggest next steps.
-   *Example*: "Addressing churn drivers can reduce loss and improve profitability."
-- **Appendix** (Optional): Additional charts or explanations for further insights.
+This pattern also repeated when looking at run value. Measured in runs saved per 100 pitches, every repeated pair came out positive for the pitcher, while non-repeated pairs came out negative. 
 
-## Final Tips
+## Finding 2: Location Changes the Story
 
-- **Simplicity**: Avoid jargon; focus on business-relevant insights.
-- **Visual Focus**: Prioritize charts and graphs over dense text.
-- **Emphasize Impact**: Always link data insights to business outcomes.
+A breaking ball thrown close to where a fastball had just gone got a whiff 14.0% of the time, compared with 20.2% when it followed another breaking ball to the same spot. Here, once again, repeat pitches come out on top. But, after a fastball, breaking balls did better the farther away they went, up to about 16% when the two pitches were two to three feet apart. So the two approaches seem to work in different ways. Repeating a breaking ball works best in the same spot, while a breaking ball after a fastball works best in a different spot. 
+
+{{< embed ../technical-details/eda/main.ipynb#same-spot >}}
+
+## Finding 3: Pitchers Don’t Come in Neat Boxes
+
+I grouped the 396 pitchers who threw at least 500 pitch pairs by their pitching style, but the grouping methods did not find separate types of pitchers. Instead, pitcher arsenals form one continuous range, from changeup heavy pitchers to breaking ball heavy pitchers to absolute flamethrowers. 
+
+Dividing that range into four segments still gives useful profiles.Cchangeup and splitter pitchers, sinker pitchers, breaking ball pitchers, and fastball pitchers are all common archetypes you would see in the MLB. And, of course, the pitchers that repeat the most pitches in this test perform the best too. That raised a concern, because it could mean that repeated pitches only look good because the best pitchers throw them.
+
+{{< embed ../technical-details/unsupervised-learning/main.ipynb#segment-repeat >}}
+
+## Finding 4: The Previous Pitch Does Not Improve Predictions
+
+For the final test, I trained models to predict whether a pitch gets a whiff, what its outcome is, and how many runs it saves. The best model could rank pitches by their chance of a whiff much better than chance. But adding the previous pitch made no real difference in any of the three tasks. For whiffs, the score went from 0.716 to 0.715 on a scale where 0.5 is a coin flip and 1.0 is perfect.
+
+{{< embed ../technical-details/supervised-learning/main.ipynb#roc >}}
+
+The likely explanation is that the information is already in the current pitch. A breaking ball repeated to the same spot is usually a breaking ball low and away, which gets whiffs no matter what came before it. Once the model knows where the pitch is and what it is, the sequence adds very little.
+
+Run value was also basically impossible to predict for single pitches. Whether a ball in play becomes a home run or a groundout depends on the swing and on luck, so no model based on the pitch alone can tell those apart.
+
+## What This Means
+
+For a pitching staff, the main takeaway is that the pitch itself matters more than the sequencing, and it seems like the patterns we can see in the raw data have more to do with what pitches are being thrown and where. However, this study only looks at one pitch, not the entire at-bat. With a broader scope and perhaps more information on the entire battle, the takeaways would be different. It also uses one season and a 100,000-pitch sample for the models. Perhaps with more data, other patterns emerge. 
