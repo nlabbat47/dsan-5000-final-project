@@ -7,9 +7,9 @@ I used Claude. This page describes how.
 ## Brainstorming
 
 - Talked through possible sports topics and settled on pitch sequencing, including how to set up the data as pitch pairs so it stays a regular table instead of a time series.
-- Drafted the first version of the research questions, which I revised as the project went on.
+- Drafted the first version of the research questions, which I edited and revised as I started to work on the project.
 
 ## Other
 
 - Helped to work through Ubuntu setup, in which there was an issue.
-- Used Claude to make sure I was on the right track and draw up a roadmap of what I should vaguely completing.
+- Used Claude to make sure I was on the right track and draw up a roadmap of what I should vaguely be completing.
